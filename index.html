@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NET-GUARDIAN // อุปกรณ์เครือข่ายคอมพิวเตอร์ & ระบบจำลอง</title>
+<style>
+:root{
+  --bg:#e6e9ef;--card:#f8fafc;--line:#cbd5e1;
+  --purple:#7c3aed;--purple-dark:#5b21b6;
+  --red:#e11d48;--text:#1e293b;--muted:#475569;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{
+  background-color:var(--bg);
+  background-image:radial-gradient(#cbd5e1 1.2px,transparent 1.2px);
+  background-size:20px 20px;color:var(--text);min-height:100vh;padding-bottom:40px;
+}
+.topbar{
+  background:#f1f5f9;border-bottom:3px solid var(--purple);
+  padding:10px 18px;display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+.brand{font-weight:900;font-size:15px;color:var(--purple-dark)}
+.brand span{color:var(--red)}
+.student-badge{
+  font-size:12px;font-weight:800;color:var(--purple-dark);
+  background:rgba(124,58,237,.1);border:1.5px solid var(--purple);
+  padding:4px 12px;border-radius:20px;
+}
+.hero{max-width:940px;margin:16px auto 0;padding:0 16px}
+.hero-box{
+  background:var(--card);border:2px solid var(--purple);
+  border-radius:16px;padding:22px 18px;text-align:center;
+  box-shadow:0 10px 25px rgba(124,58,237,.12);
+}
+.badge{
+  display:inline-block;background:var(--purple);color:#fff;
+  font-size:11px;font-weight:800;padding:4px 12px;border-radius:6px;margin-bottom:8px;
+}
+.hero h1{font-size:clamp(21px,4vw,30px);font-weight:900;color:var(--purple-dark);margin-bottom:6px}
+.hero h1 em{font-style:normal;color:var(--red)}
+.author-bar{
+  display:inline-block;margin:6px auto 14px;padding:6px 16px;
+  background:#fff;border:1.5px dashed var(--red);border-radius:10px;
+  font-size:13px;font-weight:800;color:var(--red);
+}
+.hero p{color:var(--muted);font-size:13.5px;max-width:640px;margin:0 auto 16px;line-height:1.5}
+.start-wrap{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-start{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--red),var(--purple));
+  color:#fff;text-decoration:none;font-weight:900;font-size:15px;
+  padding:12px 24px;border-radius:12px;border:2px solid #fff;
+  box-shadow:0 6px 18px rgba(225,29,72,.35);animation:pulse 1.8s infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.btn-sec{
+  background:#fff;color:var(--purple-dark);border:2px solid var(--purple);
+  font-weight:800;font-size:14px;padding:11px 18px;border-radius:12px;cursor:pointer;
+}
+.tabs{max-width:940px;margin:16px auto 14px;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab-btn{
+  background:var(--card);border:2px solid var(--line);padding:11px;border-radius:12px;
+  font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer;
+}
+.tab-btn.active{border-color:var(--red);color:var(--red);background:#fff;box-shadow:0 4px 12px rgba(225,29,72,.12)}
+.section{max-width:940px;margin:0 auto;padding:0 16px;display:none}
+.section.active{display:block}
+.cat-title{
+  font-size:15px;font-weight:900;color:var(--purple-dark);
+  margin:14px 0 10px;padding-left:10px;border-left:4px solid var(--red);
+}
+.hw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:12px}
+.hw-card{
+  background:var(--card);border:1px solid var(--line);
+  border-top:4px solid var(--purple);border-radius:12px;padding:14px;
+}
+.hw-card.red-top{border-top-color:var(--red)}
+.hw-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hw-head h3{font-size:15.5px;color:var(--purple-dark);font-weight:800}
+.hw-card.red-top .hw-head h3{color:var(--red)}
+.layer-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(124,58,237,.12);color:var(--purple)}
+.hw-card p{font-size:13px;color:var(--text);line-height:1.5;margin-bottom:8px}
+.game-role{font-size:11px;font-weight:700;color:var(--red);background:rgba(225,29,72,.08);padding:5px 8px;border-radius:6px}
+.sim-box{background:var(--card);border:2px solid var(--purple);border-radius:14px;padding:16px}
+.sim-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sim-btn{padding:9px 14px;border-radius:8px;font-weight:800;font-size:12px;border:2px solid var(--purple);background:#fff;color:var(--purple-dark);cursor:pointer}
+.sim-btn.danger{border-color:var(--red);color:var(--red)}
+#simCanvas{width:100%;height:230px;background:#eef2f6;border:1px solid var(--line);border-radius:10px;display:block}
+.sim-log{margin-top:10px;padding:10px 12px;border-radius:8px;background:#f1f5f9;border-left:4px solid var(--purple);font-size:13px;font-weight:700;color:var(--purple-dark)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">NET-GUARDIAN <span>// NETWORK LAB</span></div>
+  <div class="student-badge">ผู้จัดทำ: นางสาว นูรฟารีซา ลือแมะ | รหัส: 6901030908037</div>
+</div>
+
+<div class="hero">
+  <div class="hero-box">
+    <div class="badge">COMPUTER NETWORK DEVICES & CABLES SIMULATION</div>
+    <h1>อุปกรณ์เครือข่ายคอมพิวเตอร์ & <em>สายสัญญาณ</em></h1>
+    <div class="author-bar">จัดทำโดย : นางสาว นูรฟารีซา ลือแมะ &nbsp;|&nbsp; รหัสนักศึกษา : 6901030908037 </div>
+    <p>ศึกษาหน้าที่ของฮาร์ดแวร์หลักและสายสัญญาณในระบบเครือข่าย ทดลองจำลองการวิ่งของข้อมูล หรือกดปุ่ม START เพื่อเข้าสู่ภารกิจป้องกันเครือข่าย</p>
+    <div class="start-wrap">
+      <a href="game.html" class="btn-start">▶ PRESS START : เล่นเกมจำลองป้องกันเครือข่าย</a>
+      <button class="btn-sec" onclick="switchTab('sim')">เปิดระบบจำลองเส้นทางข้อมูล</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" id="tab-learn" onclick="switchTab('learn')">1. อุปกรณ์เครือข่าย & สายสัญญาณ</button>
+  <button class="tab-btn" id="tab-sim" onclick="switchTab('sim')">2. ระบบจำลองเครือข่าย (SIMULATION)</button>
+</div>
+
+<div class="section active" id="sec-learn">
+  <div class="cat-title">หมวดที่ 1 : อุปกรณ์หลักในระบบเครือข่ายคอมพิวเตอร์</div>
+  <div class="hw-grid">
+    <div class="hw-card">
+      <div class="hw-head"><h3>1. Server (เครื่องแม่ข่าย)</h3><span class="layer-tag">Core System</span></div>
+      <p>คอมพิวเตอร์ประสิทธิภาพสูงที่คอยให้บริการข้อมูล เว็บไซต์ ฐานข้อมูล และจัดการทรัพยากรให้เครื่องลูกข่าย (Client) ในเครือข่าย</p>
+      <div class="game-role">ในโหมดเกม: ฐานเซิร์ฟเวอร์หลักที่ต้องปกป้อง</div>
+    </div>
+
+    <div class="hw-card red-top">
+      <div class="hw-head"><h3>2. Router (เราเตอร์)</h3><span class="layer-tag">Layer 3 : Network</span></div>
+      <p>ทำหน้าที่หาเส้นทางที่ดีที่สุด (Routing) เพื่อเชื่อมต่อและส่งต่อข้อมูลข้ามเครือข่าย เช่น เชื่อมวง LAN ภายในออกสู่อินเทอร์เน็ต (WAN)</p>
+      <div class="game-role">ในโหมดเกม: อัปเกรดความแรงปืนเลเซอร์และโบนัส</div>
+    </div>
+
+    <div class="hw-card">
+      <div class="hw-head"><h3>3. Switch (สวิตช์)</h3><span class="layer-tag">Layer 2 : Data Link</span></div>
+      <p>ศูนย์กลางเชื่อมต่ออุปกรณ์หลายเครื่องในวง LAN เดียวกัน โดยตรวจสอบ MAC Address เพื่อส่งข้อมูลไปยังเครื่องปลายทางได้ตรงจุด</p>
+      <div class="game-role">ในโหมดเกม: คัดกรองและชะลอความเร็วแพ็กเก็ต</div>
+    </div>
+
+    <div class="hw-card red-top">
+      <div class="hw-head"><h3>4. Firewall (ไฟร์วอลล์)</h3><span class="layer-tag">Network Security</span></div>
+      <p>ระบบกำแพงไฟป้องกันความปลอดภัย คอยตรวจสอบและบล็อกแพ็กเก็ตอันตรายหรือไวรัสจากภายนอกไม่ให้เจาะเข้าสู่เครือข่ายภายใน</p>
+      <div class="game-role">ในโหมดเกม: ป้อมปืนเลเซอร์สกัดมัลแวร์อัตโนมัติ</div>
+    </div>
+
+    <div class="hw-card">
+      <div class="hw-head"><h3>5. Access Point (แอคเซสพอยต์)</h3><span class="layer-tag">Wireless LAN</span></div>
+      <p>ตัวกระจายสัญญาณไร้สาย ทำหน้าที่แปลงข้อมูลจากสาย LAN ให้เป็นคลื่นวิทยุ Wi-Fi เพื่อให้มือถือและโน้ตบุ๊กเชื่อมต่อเครือข่ายได้</p>
+      <div class="game-role">ในโหมดเกม: เชื่อมต่อสัญญาณควบคุมตัวเอก</div>
+    </div>
+
+    <div class="hw-card red-top">
+      <div class="hw-head"><h3>6. NIC (การ์ดเครือข่าย)</h3><span class="layer-tag">Layer 1-2 : Interface</span></div>
+      <p>แผงวงจรหรือชิปเชื่อมต่อเครือข่ายในคอมพิวเตอร์ แปลงข้อมูลดิจิทัลเป็นสัญญาณไฟฟ้าหรือคลื่นวิทยุเพื่อรับ-ส่งผ่านตัวกลาง</p>
+      <div class="game-role">ในโหมดเกม: เพิ่มความเร็วในการตอบสนองของยาน</div>
+    </div>
+  </div>
+
+  <div class="cat-title">หมวดที่ 2 : สายสัญญาณและตัวกลางเชื่อมต่อ (Network Cables)</div>
+  <div class="hw-grid">
+    <div class="hw-card red-top">
+      <div class="hw-head"><h3>7. สาย UTP (Unshielded Twisted Pair)</h3><span class="layer-tag">สายแลนมาตรฐาน</span></div>
+      <p>สายคู่บิดเกลียวทองแดงที่นิยมใช้มากที่สุดในระบบ LAN (เช่น Cat5e, Cat6) ลดสัญญาณรบกวนได้ดี ส่งข้อมูลได้ไกลสูงสุด 100 เมตร</p>
+      <div class="game-role">การใช้งาน: เชื่อมต่อ PC เข้ากับ Switch ในอาคาร</div>
+    </div>
+
+    <div class="hw-card">
+      <div class="hw-head"><h3>8. สาย Fiber Optic (ใยแก้วนำแสง)</h3><span class="layer-tag">ความเร็วแสง</span></div>
+      <p>ส่งข้อมูลด้วยสัญญาณแสงผ่านเส้นใยแก้ว มีความเร็วสูงมาก ไม่ถูกรบกวนจากคลื่นแม่เหล็กไฟฟ้า และส่งได้ไกลหลายกิโลเมตร</p>
+      <div class="game-role">การใช้งาน: เชื่อมต่อโครงข่ายหลัก (Backbone)</div>
+    </div>
+
+    <div class="hw-card red-top">
+      <div class="hw-head"><h3>9. หัวเชื่อมต่อ RJ45 & Patch Panel</h3><span class="layer-tag">Connector</span></div>
+      <p>หัวพลาสติกใส 8 พินที่ใช้เข้าหัวปลายสาย UTP เพื่อเสียบเข้ากับพอร์ตของ Switch, Router และการ์ดแลนบนเครื่องคอมพิวเตอร์</p>
+      <div class="game-role">การใช้งาน: จุดเชื่อมต่อทางกายภาพของสายแลน</div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="sec-sim">
+  <div class="sim-box">
+    <div class="sim-controls">
+      <button class="sim-btn" onclick="sendPacket('normal')">▶ ส่งข้อมูลปกติ (Normal Packet)</button>
+      <button class="sim-btn danger" onclick="sendPacket('malware')">⚠ จำลองไวรัสบุก (Malware Attack)</button>
+      <button class="sim-btn" onclick="toggleTopo()">โครงสร้างเครือข่าย: <span id="topoName">STAR</span></button>
+    </div>
+    <canvas id="simCanvas"></canvas>
+    <div class="sim-log" id="simLog">พร้อมจำลองการทำงาน: กดปุ่มด้านบนเพื่อทดสอบการส่งข้อมูลผ่านสายสัญญาณและอุปกรณ์เครือข่าย</div>
+  </div>
+</div>
+
+<script>
+function switchTab(t){
+  document.getElementById('tab-learn').classList.toggle('active',t==='learn');
+  document.getElementById('tab-sim').classList.toggle('active',t==='sim');
+  document.getElementById('sec-learn').classList.toggle('active',t==='learn');
+  document.getElementById('sec-sim').classList.toggle('active',t==='sim');
+  if(t==='sim')resizeSim();
+}
+const cv=document.getElementById('simCanvas'),cx=cv.getContext('2d');
+let pkt=null,topoMode='STAR';
+const nodes=[
+  {x:.1,y:.5,name:'PC ผู้ใช้',col:'#7c3aed'},
+  {x:.3,y:.5,name:'Switch',col:'#6d28d9'},
+  {x:.5,y:.5,name:'Firewall',col:'#e11d48'},
+  {x:.7,y:.5,name:'Router',col:'#7c3aed'},
+  {x:.9,y:.5,name:'Server',col:'#be123c'}
+];
+function resizeSim(){cv.width=cv.clientWidth||600;cv.height=230}
+window.addEventListener('resize',resizeSim);
+
+function toggleTopo(){
+  const list=['STAR','BUS','RING'];
+  topoMode=list[(list.indexOf(topoMode)+1)%list.length];
+  document.getElementById('topoName').innerText=topoMode;
+  document.getElementById('simLog').innerText=
+    topoMode==='STAR'?'โครงสร้าง STAR: ใช้สาย UTP ต่อทุกเครื่องเข้า Switch ส่วนกลาง ดูแลง่ายและเสถียรที่สุด':
+    topoMode==='BUS'?'โครงสร้าง BUS: ใช้สายสัญญาณหลักเส้นเดียว ประหยัดสายแต่ถ้าสายหลักขาดระบบจะล่มทั้งหมด':
+    'โครงสร้าง RING: ส่งข้อมูลวนเป็นวงแหวนทิศทางเดียว ลดการชนกันของแพ็กเก็ตข้อมูล';
+}
+function sendPacket(type){
+  pkt={x:.1,type,blocked:false};
+  document.getElementById('simLog').style.borderLeftColor=type==='normal'?'#7c3aed':'#e11d48';
+  document.getElementById('simLog').innerText=type==='normal'
+    ?'กำลังส่งข้อมูลผ่านสาย UTP จาก PC ไปยัง Switch และตรวจสอบที่ Firewall...':'แจ้งเตือน! ตรวจพบแพ็กเก็ตไวรัสแฝงตัววิ่งเข้ามาตามสายสัญญาณ...';
+}
+function drawSim(){
+  const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
+  cx.strokeStyle='#94a3b8';cx.lineWidth=3;
+  if(topoMode==='STAR'){
+    cx.beginPath();cx.moveTo(nodes[0].x*W,H*.5);cx.lineTo(nodes[4].x*W,H*.5);cx.stroke();
+    [[.22,.2],[.38,.2],[.3,.82]].forEach(pt=>{
+      cx.beginPath();cx.moveTo(nodes[1].x*W,H*.5);cx.lineTo(pt[0]*W,pt[1]*H);cx.stroke();
+      cx.fillStyle='#cbd5e1';cx.beginPath();cx.arc(pt[0]*W,pt[1]*H,10,0,Math.PI*2);cx.fill();
+    });
+  }else if(topoMode==='BUS'){
+    cx.strokeStyle='#7c3aed';cx.lineWidth=5;
+    cx.beginPath();cx.moveTo(.06*W,H*.68);cx.lineTo(.94*W,H*.68);cx.stroke();
+    cx.lineWidth=2;nodes.forEach(n=>{cx.beginPath();cx.moveTo(n.x*W,n.y*H);cx.lineTo(n.x*W,H*.68);cx.stroke()});
+  }else{
+    cx.strokeStyle='#e11d48';cx.beginPath();cx.ellipse(W*.5,H*.52,W*.4,H*.3,0,0,Math.PI*2);cx.stroke();
+  }
+  nodes.forEach(n=>{
+    const nx=n.x*W,ny=n.y*H;
+    cx.fillStyle='#fff';cx.strokeStyle=n.col;cx.lineWidth=3;
+    cx.beginPath();cx.roundRect(nx-28,ny-20,56,40,8);cx.fill();cx.stroke();
+    cx.fillStyle=n.col;cx.font='bold 11px sans-serif';cx.textAlign='center';cx.fillText(n.name,nx,ny+4);
+  });
+  if(pkt){
+    pkt.x+=0.0045;const px=pkt.x*W,py=H*.5;
+    if(pkt.type==='malware'&&pkt.x>=0.48&&!pkt.blocked){
+      pkt.blocked=true;
+      document.getElementById('simLog').innerText='BLOCKED! Firewall ตรวจจับและบล็อกไวรัสได้สำเร็จก่อนถึง Router และ Server!';
+    }
+    if(!pkt.blocked){
+      cx.fillStyle=pkt.type==='normal'?'#7c3aed':'#e11d48';
+      cx.beginPath();cx.arc(px,py,9,0,Math.PI*2);cx.fill();
+      cx.fillStyle='#fff';cx.beginPath();cx.arc(px,py,4,0,Math.PI*2);cx.fill();
+      if(pkt.x>=0.9){document.getElementById('simLog').innerText='สำเร็จ! Router ส่งข้อมูลผ่านสาย Fiber Optic ถึง Server ปลายทางเรียบร้อย';pkt=null}
+    }else{
+      cx.strokeStyle='#e11d48';cx.lineWidth=3;cx.beginPath();cx.arc(.48*W,py,22,0,Math.PI*2);cx.stroke();
+      cx.fillStyle='#e11d48';cx.font='bold 12px sans-serif';cx.textAlign='center';cx.fillText('BLOCKED!',.48*W,py-28);
+      if(pkt.x>=0.65)pkt=null;
+    }
+  }
+  requestAnimationFrame(drawSim);
+}
+resizeSim();drawSim();
+</script>
+</body>
+</html>
+
